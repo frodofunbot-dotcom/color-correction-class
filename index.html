@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Color Correction & Lumetri Color — A Post-Production Masterclass</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- ==================== NAVIGATION ==================== -->
+  <nav class="nav" id="nav">
+    <div class="nav-inner">
+      <div class="nav-logo">CC &amp; Lumetri</div>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">&#9776;</button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#theory" data-section="theory">Theory</a></li>
+        <li><a href="#workflow" data-section="workflow">Workflow</a></li>
+        <li><a href="#lumetri" data-section="lumetri">Lumetri</a></li>
+        <li><a href="#videos" data-section="videos">Videos</a></li>
+        <li><a href="#resources" data-section="resources">Resources</a></li>
+      </ul>
+    </div>
+    <div class="nav-gradient-line"></div>
+  </nav>
+
+  <!-- ==================== HERO ==================== -->
+  <section class="hero" id="hero">
+    <div class="hero-content">
+      <span class="hero-label">Post-Production Masterclass</span>
+      <h1>Color Correction<br>&amp; <span class="accent">Lumetri Color</span></h1>
+      <p class="hero-subtitle">A comprehensive guide to color theory, correction workflow, and mastering the Lumetri Color panel in Adobe Premiere Pro.</p>
+      <a href="#theory" class="hero-cta">Begin the Journey &darr;</a>
+    </div>
+    <div class="hero-scroll-indicator">
+      <span>Scroll</span>
+      <div class="line"></div>
+    </div>
+  </section>
+
+  <hr class="section-divider">
+
+  <!-- ==================== SECTION 1: COLOR THEORY ==================== -->
+  <section class="section" id="theory">
+    <div class="section-number" data-parallax>01</div>
+    <div class="content-wrap">
+
+      <!-- Header -->
+      <div class="section-header reveal">
+        <span class="section-label section-label--teal">Part One</span>
+        <h2>Color Correction &amp; Theory</h2>
+        <p class="section-intro">Before you touch a single slider, you need to understand what color is doing in your image and why it matters to the story you're telling.</p>
+      </div>
+
+      <!-- Correction vs Grading -->
+      <div class="split-compare reveal">
+        <div class="split-side split-side--correction">
+          <h3>Color Correction</h3>
+          <p>The technical process. You're fixing your footage &mdash; adjusting white balance, exposure, contrast, and saturation so the image looks natural and accurate. The way your eye saw it on set.</p>
+          <p>This is about making the image <em>right</em>. Removing color casts from mixed lighting, recovering clipped highlights, lifting crushed shadows. It's clinical, objective work guided by scopes rather than taste.</p>
+        </div>
+        <div class="split-divider"></div>
+        <div class="split-side split-side--grading">
+          <h3>Color Grading</h3>
+          <p>The creative process. You're adding mood, style, and emotion through color. This is where you give your video a distinctive look &mdash; the teal-and-orange blockbuster feel, the desaturated war film, the warm golden-hour glow.</p>
+          <p>Grading comes <em>after</em> correction. You can't build a grade on broken footage. Correct first, grade second &mdash; always.</p>
+        </div>
+      </div>
+
+      <!-- Color Theory -->
+      <div class="theory-concepts">
+        <div class="section-header reveal">
+          <span class="section-label section-label--teal">Fundamentals</span>
+          <h2>Color Theory</h2>
+          <p class="section-intro">At the heart of every grade is color theory &mdash; how colors interact, contrast, and influence the viewer's emotional response. Three components define every color: hue (the color itself), saturation (its intensity), and brightness (how light or dark it is).</p>
+        </div>
+
+        <!-- Color Wheel -->
+        <div class="color-wheel-wrap reveal">
+          <svg class="color-wheel-svg" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="g1" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#ff0000"/><stop offset="16.6%" stop-color="#ffff00"/><stop offset="33.3%" stop-color="#00ff00"/><stop offset="50%" stop-color="#00ffff"/><stop offset="66.6%" stop-color="#0000ff"/><stop offset="83.3%" stop-color="#ff00ff"/><stop offset="100%" stop-color="#ff0000"/></linearGradient>
+            </defs>
+            <circle cx="100" cy="100" r="90" fill="none" stroke="url(#g1)" stroke-width="20" opacity="0.7"/>
+            <circle cx="100" cy="100" r="65" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
+            <circle cx="100" cy="100" r="5" fill="rgba(255,255,255,0.3)"/>
+            <!-- Complementary line -->
+            <line x1="100" y1="15" x2="100" y2="185" stroke="rgba(255,255,255,0.1)" stroke-width="1" stroke-dasharray="4,4"/>
+            <line x1="15" y1="100" x2="185" y2="100" stroke="rgba(255,255,255,0.1)" stroke-width="1" stroke-dasharray="4,4"/>
+          </svg>
+        </div>
+
+        <div class="concept-item concept-item--complementary reveal">
+          <div>
+            <div class="concept-name">Complementary Colors</div>
+            <p class="concept-desc">Opposite each other on the color wheel. Orange and teal. Red and green. Yellow and purple. These create dynamic contrast without visual discordance &mdash; and they're the most commonly used scheme in cinema.</p>
+            <p class="concept-example">Mad Max: Fury Road &mdash; orange desert against blue sky. Am&eacute;lie &mdash; red and green popping against each other.</p>
+          </div>
+        </div>
+
+        <div class="concept-item concept-item--analogous reveal">
+          <div>
+            <div class="concept-name">Analogous Colors</div>
+            <p class="concept-desc">Neighbors on the color wheel &mdash; blue, green, and teal, or red, orange, and yellow. These create harmony, a cohesive and balanced visual. Depending on use, they can feel serene or oppressively uniform.</p>
+            <p class="concept-example">Moonlight &mdash; blues and purples create calm yet emotionally charged atmosphere.</p>
+          </div>
+        </div>
+
+        <div class="concept-item concept-item--monochromatic reveal">
+          <div>
+            <div class="concept-name">Monochromatic</div>
+            <p class="concept-desc">A single hue extended through its shades (adding black), tints (adding white), and tones (adding gray). Creates a strong unified mood.</p>
+            <p class="concept-example">The Matrix &mdash; pervasive green hue inside the matrix creates artificiality, contrasting with the warmer tones of the real world.</p>
+          </div>
+        </div>
+
+        <div class="concept-item concept-item--triadic reveal">
+          <div>
+            <div class="concept-name">Triadic Colors</div>
+            <p class="concept-desc">Three colors evenly spaced around the wheel. Pick one dominant color, use the other two as accents. Less common in cinema but gives a comic-book energy when used well.</p>
+            <p class="concept-example">Am&eacute;lie &mdash; red, green, and yellow create a whimsical, vibrant palette matching the protagonist's quirky worldview.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Scopes -->
+      <div class="theory-scopes" style="margin-top: 80px;">
+        <div class="section-header reveal">
+          <span class="section-label section-label--teal">Your Eyes Lie</span>
+          <h2>Understanding Scopes</h2>
+          <p class="section-intro">Your monitor might be badly calibrated. The room lighting skews your perception. Screen fatigue is real. Scopes are objective &mdash; they show you what's actually in your image, free from the bias of tired eyes and cheap displays.</p>
+        </div>
+
+        <div class="scopes-grid">
+          <div class="scope-item scope-item--waveform reveal">
+            <div class="scope-icon">&sim;</div>
+            <div>
+              <h4>Waveform (Luma)</h4>
+              <p>Reads brightness and luminance. 0 = pure black, 100 = pure white. Anything beyond those values clips and you lose detail permanently. This is your primary tool for setting exposure, contrast, highlights, and shadows.</p>
+            </div>
+          </div>
+
+          <div class="scope-item scope-item--vectorscope reveal reveal-delay-1">
+            <div class="scope-icon">&oplus;</div>
+            <div>
+              <h4>Vectorscope (YUV)</h4>
+              <p>Reads hue and saturation. Distance from center = saturation. The angle = hue. The skin tone line sits at roughly 10:30 on the clock &mdash; all skin tones, regardless of ethnicity, should fall along this line. If your footage is well-calibrated, human skin will creep up that line consistently.</p>
+            </div>
+          </div>
+
+          <div class="scope-item scope-item--parade reveal reveal-delay-2">
+            <div class="scope-icon">|||</div>
+            <div>
+              <h4>RGB Parade</h4>
+              <p>Separates red, green, and blue channels side by side. When the three are similarly distributed, your white balance is correct. If red runs hotter than green and blue in the highlights, you've got a warm cast. This is your go-to for fixing color balance.</p>
+            </div>
+          </div>
+
+          <div class="scope-item scope-item--histogram reveal reveal-delay-3">
+            <div class="scope-icon">&block;</div>
+            <div>
+              <h4>Histogram</h4>
+              <p>Shows pixel distribution across shadows (left), midtones (center), and highlights (right). A well-exposed image typically has a smooth distribution without hard spikes at either edge. Spikes at 0 or 100 mean clipped data.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <hr class="section-divider">
+
+  <!-- ==================== SECTION 2: WORKFLOW ==================== -->
+  <section class="section workflow-section" id="workflow">
+    <div class="section-number" data-parallax>02</div>
+    <div class="content-wrap">
+
+      <!-- Header -->
+      <div class="section-header reveal">
+        <span class="section-label section-label--amber">Part Two</span>
+        <h2>The Correction Workflow</h2>
+        <p class="section-intro">Color correction follows a specific order. Each step builds on the one before it. Here's what you do first, what you do last, and why the sequence matters.</p>
+      </div>
+
+      <!-- Setup -->
+      <div class="reveal" style="margin-bottom: 60px;">
+        <h3 style="margin-bottom: 16px;">Setting Up Your Workspace</h3>
+        <p>Switch to the Color Workspace: <strong>Window &gt; Workspaces &gt; Color</strong> (or click "Color" in the workspace toolbar). This gives you the Lumetri Color panel on the right and Lumetri Scopes on the left. Scopes should be visible at all times while you're grading. Click the wrench icon in the scopes panel to choose which scopes to display.</p>
+      </div>
+
+      <!-- Timeline -->
+      <div class="timeline">
+        <div class="timeline-step reveal">
+          <div class="timeline-step-number">Step 01</div>
+          <h4>White Balance</h4>
+          <p>Always start here. Use the WB selector (eyedropper) on something neutral in the frame, or manually adjust Temperature and Tint. This removes color casts from mixed lighting &mdash; tungsten, fluorescent, daylight all shift your image differently.</p>
+        </div>
+
+        <div class="timeline-step reveal">
+          <div class="timeline-step-number">Step 02</div>
+          <h4>Exposure</h4>
+          <p>Set your overall brightness. Watch the waveform &mdash; you want your image spread between 0 and 100 without clipping at either end. This is a broad adjustment that moves everything up or down.</p>
+        </div>
+
+        <div class="timeline-step reveal">
+          <div class="timeline-step-number">Step 03</div>
+          <h4>Contrast</h4>
+          <p>Adds separation between lights and darks. Think of it as stretching the tonal range. Don't overdo it &mdash; too much contrast crushes detail in both shadows and highlights.</p>
+        </div>
+
+        <div class="timeline-step reveal">
+          <div class="timeline-step-number">Step 04</div>
+          <h4>Highlights &amp; Shadows</h4>
+          <p>Targeted recovery. Bring highlights down if they're blown out. Lift shadows if they're crushed. This is where you pull detail back from the edges. Watch the waveform as you adjust.</p>
+        </div>
+
+        <div class="timeline-step reveal">
+          <div class="timeline-step-number">Step 05</div>
+          <h4>Whites &amp; Blacks</h4>
+          <p>Fine-tune the absolute ceiling and floor of your tonal range. Whites set the brightest point, blacks set the darkest. These give your image its final "snap."</p>
+        </div>
+
+        <div class="timeline-step reveal">
+          <div class="timeline-step-number">Step 06</div>
+          <h4>Saturation</h4>
+          <p>Adjust overall color intensity. General rule: don't push any slider past 30&ndash;40 in either direction or you'll introduce noise and artifacts. Less is more here.</p>
+        </div>
+
+        <div class="timeline-step reveal">
+          <div class="timeline-step-number">Step 07</div>
+          <h4>RGB Parade Check</h4>
+          <p>Open the RGB Parade and verify your channels are balanced. If red runs higher than green and blue in the highlights, you've still got a warm cast that needs addressing.</p>
+        </div>
+
+        <div class="timeline-step reveal">
+          <div class="timeline-step-number">Step 08</div>
+          <h4>Match Shots</h4>
+          <p>Once your hero shot is corrected, use it as a reference to match other clips in the scene. Premiere has a built-in Comparison View and Apply Match feature. Consistency across shots is the goal of correction.</p>
+        </div>
+      </div>
+
+      <!-- LUTs -->
+      <div class="luts-panel reveal">
+        <h3>Understanding LUTs</h3>
+        <p>A LUT (Look Up Table) remaps color values pixel by pixel. They come in two flavors and serve different purposes in your workflow.</p>
+        <div class="luts-grid">
+          <div class="lut-type">
+            <h4>Technical / Input LUTs</h4>
+            <p>Convert LOG footage to Rec.709 (normal viewing range). These are camera-specific &mdash; your Sony S-Log3, Canon C-Log, Blackmagic Film, etc. Apply these first before any corrections if you shot in LOG.</p>
+          </div>
+          <div class="lut-type">
+            <h4>Creative LUTs</h4>
+            <p>Apply a mood or style. Think of these as a starting point, never a finished product. Always adjust after applying. Apply to an Adjustment Layer (Project Panel &gt; New Item &gt; Adjustment Layer) so they affect multiple clips and can be toggled on/off.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tips -->
+      <div class="tips-strip reveal">
+        <h3>Non-Destructive Workflow Tips</h3>
+        <div class="tips-scroll">
+          <div class="tip-frame">
+            <h4>Use Adjustment Layers</h4>
+            <p>Always apply grades to Adjustment Layers rather than directly to clips. This keeps your original footage untouched and lets you toggle the grade on/off for comparison.</p>
+          </div>
+          <div class="tip-frame">
+            <h4>Save Presets</h4>
+            <p>Right-click on Lumetri Color &gt; Save Preset. Reuse your corrections and grades across similar clips and projects. Builds your personal library over time.</p>
+          </div>
+          <div class="tip-frame">
+            <h4>Use Proxies</h4>
+            <p>For heavy footage (4K+, RAW), create proxy files for smoother playback during grading. Your final render still uses the full-resolution originals.</p>
+          </div>
+          <div class="tip-frame">
+            <h4>Drop Playback Resolution</h4>
+            <p>You can set playback to 1/2 or 1/4 resolution without affecting the final render. This speeds up your grading session dramatically on less powerful machines.</p>
+          </div>
+          <div class="tip-frame">
+            <h4>Bypass Shortcut</h4>
+            <p>Assign the asterisk (*) key on the numpad to "Bypass Lumetri Color Effects." Hold it to see the original footage, release to see your grade. Instant before/after.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <hr class="section-divider">
+
+  <!-- ==================== SECTION 3: LUMETRI DEEP DIVE ==================== -->
+  <section class="section lumetri-section" id="lumetri">
+    <div class="section-number" data-parallax>03</div>
+    <div class="content-wrap">
+
+      <!-- Header -->
+      <div class="section-header reveal">
+        <span class="section-label section-label--magenta">Part Three</span>
+        <h2>Lumetri Color &mdash; Deep Dive</h2>
+        <p class="section-intro">The Lumetri Color panel has six sections, designed to be worked top to bottom. Each builds on the one before it. Here's what every section does and when to use it.</p>
+      </div>
+
+      <!-- Accordion -->
+      <div class="accordion">
+
+        <div class="accordion-item open">
+          <button class="accordion-trigger" aria-expanded="true">
+            <span>Basic Correction</span>
+            <span class="arrow">&darr;</span>
+          </button>
+          <div class="accordion-content">
+            <p>This is where 70&ndash;80% of your correction work happens. White Balance (Temperature, Tint), Tone (Exposure, Contrast, Highlights, Shadows, Whites, Blacks), and Saturation all live here.</p>
+            <p>The Input LUT dropdown is also here &mdash; use it to apply camera-specific LUTs for LOG footage conversion before making any manual adjustments.</p>
+            <p>Start every correction session in this section. Get your image technically correct before moving down the panel.</p>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <button class="accordion-trigger" aria-expanded="false">
+            <span>Creative</span>
+            <span class="arrow">&darr;</span>
+          </button>
+          <div class="accordion-content">
+            <p>The "Look" dropdown lets you browse and apply creative LUTs. Hover over each to preview. You can also import your own .cube files here.</p>
+            <p>Below that: Faded Film slider (milky blacks), Sharpen, and Vibrance. Vibrance is more subtle than Saturation &mdash; it boosts muted colors more aggressively while leaving already-saturated colors alone. Much better for skin tones.</p>
+            <p>Shadow Tint and Highlight Tint let you quickly push colors into the dark and bright areas of your image. This is where the classic "teal shadows, orange highlights" look comes from. Use the color wheels to dial it in.</p>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <button class="accordion-trigger" aria-expanded="false">
+            <span>Curves</span>
+            <span class="arrow">&darr;</span>
+          </button>
+          <div class="accordion-content">
+            <p><strong>RGB Curves</strong> &mdash; the single most powerful tool in the entire panel. An S-curve adds contrast. Lifting the bottom-left creates milky, faded blacks (classic film look). Pulling down the top-right mutes highlights. You can work the master curve or target individual R, G, B channels.</p>
+            <p><strong>Hue vs. Sat</strong> &mdash; target a specific hue and increase or decrease just its saturation. Example: desaturate greens in a forest shot to make skin tones pop without losing the overall look.</p>
+            <p><strong>Hue vs. Hue</strong> &mdash; shift one color to another. Push a yellowish sky to be more orange. Shift a blue-green ocean to pure teal. Subtle shifts here feel natural; big shifts look artificial.</p>
+            <p><strong>Hue vs. Luma</strong> &mdash; make a specific color brighter or darker. Darken a bright blue sky. Brighten dull skin tones.</p>
+            <p><strong>Luma vs. Sat</strong> &mdash; control saturation based on brightness. Desaturate the shadows or the highlights selectively. Useful for pulling noise out of dark areas.</p>
+            <p><strong>Sat vs. Sat</strong> &mdash; boost already-saturated colors or tame them. Helps control the oversaturated reds and greens that digital cameras tend to produce.</p>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <button class="accordion-trigger" aria-expanded="false">
+            <span>Color Wheels &amp; Match</span>
+            <span class="arrow">&darr;</span>
+          </button>
+          <div class="accordion-content">
+            <p>Three color wheels: Shadows, Midtones, and Highlights. Click and drag within a wheel to push color into that tonal range. The slider next to each wheel controls luminance for that range.</p>
+            <p>This is your main tool for <em>color grading</em> (creative, not correction). Push teal into shadows, warm amber into highlights &mdash; instant cinematic look. The midtones wheel is great for shifting overall mood without touching the extremes.</p>
+            <p>The <strong>Match</strong> feature lets Premiere auto-match the look of your current clip to a reference. It's a decent starting point but always refine manually &mdash; the algorithm doesn't know your creative intent.</p>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <button class="accordion-trigger" aria-expanded="false">
+            <span>HSL Secondary</span>
+            <span class="arrow">&darr;</span>
+          </button>
+          <div class="accordion-content">
+            <p>This is your targeted color isolation tool. Select a specific color range by hue, saturation, and luminance, then adjust only that selection. Everything else stays untouched.</p>
+            <p>Best use case: <strong>skin tone correction</strong>. Use the eyedropper to select skin, refine the selection with the H/S/L sliders, then adjust. You can also change the color of a shirt, make a sky bluer, or desaturate everything except one color.</p>
+            <p>Use the <strong>Color/Gray toggle</strong> to see your selection mask. The white areas are selected, black areas are not. This helps you refine exactly what you're targeting before making adjustments.</p>
+          </div>
+        </div>
+
+        <div class="accordion-item">
+          <button class="accordion-trigger" aria-expanded="false">
+            <span>Vignette</span>
+            <span class="arrow">&darr;</span>
+          </button>
+          <div class="accordion-content">
+            <p>Draws the viewer's eye toward the center of the frame by darkening the edges. Amount controls intensity (negative = dark vignette, positive = light). Midpoint sets how far the effect reaches inward. Roundness and Feather control the shape and softness.</p>
+            <p>The golden rule: if the audience notices it, you've gone too far. Vignettes should be felt, not seen. Subtle is the word.</p>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Advanced Tips -->
+      <div class="advanced-tips reveal">
+        <h3>Advanced Tips</h3>
+        <p><strong>Masking with Lumetri:</strong> In the Effects Controls panel, you can add a mask (ellipse, rectangle, or pen tool) to the Lumetri Color effect. This lets you grade specific areas of the frame &mdash; brighten a face, darken an overexposed window, isolate a subject.</p>
+        <p><strong>Multiple Lumetri Instances:</strong> You can stack more than one Lumetri Color effect on a single clip. Use one for correction, another for your creative grade. Keeps them separate and independently adjustable.</p>
+        <p><strong>Export as LUT:</strong> Save your grade as a .cube LUT file for reuse in other projects, other NLEs, or even on set for monitoring. File &gt; Export &gt; Color Look Up Table.</p>
+        <p><strong>Color Space:</strong> Make sure your project color space matches your delivery format. Rec.709 for web and broadcast. Use your scopes to confirm nothing is clipping in highlights or shadows before export.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <hr class="section-divider">
+
+  <!-- ==================== VIDEOS ==================== -->
+  <section class="section videos-section" id="videos">
+    <div class="content-wrap">
+
+      <div class="section-header reveal">
+        <span class="section-label section-label--teal">Watch &amp; Learn</span>
+        <h2>Tutorial Videos</h2>
+        <p class="section-intro">Curated video resources to complement each section of the class. Watch these before, during, or after the session to reinforce the concepts.</p>
+      </div>
+
+      <div class="videos-stagger">
+
+        <div class="video-embed-wrap reveal">
+          <div class="video-iframe-wrap">
+            <iframe src="https://www.youtube.com/embed/aXgFcNUWqX0" title="Color in Storytelling — Channel Criswell" loading="lazy" allowfullscreen></iframe>
+          </div>
+          <div class="video-caption"><strong>Color in Storytelling</strong> &mdash; Channel Criswell (Lewis Bond). The definitive video essay on how color palettes shape emotion and meaning in cinema. Essential viewing for Part 1.</div>
+        </div>
+
+        <div class="video-embed-wrap reveal">
+          <div class="video-iframe-wrap">
+            <iframe src="https://www.youtube.com/embed/KeRGJpGAuGc" title="Complete Color Grading Tutorial — Cinecom" loading="lazy" allowfullscreen></iframe>
+          </div>
+          <div class="video-caption"><strong>The Complete Color Grading Tutorial</strong> &mdash; Cinecom / Jordy Vandeput. Full walkthrough of Premiere Pro's Lumetri Color panel with practical cinematic grading examples. Covers Parts 2 &amp; 3.</div>
+        </div>
+
+        <div class="video-embed-wrap reveal">
+          <div class="video-iframe-wrap">
+            <iframe src="https://www.youtube.com/embed/oCEquMOXkYo" title="How to Read Scopes — PremiumBeat" loading="lazy" allowfullscreen></iframe>
+          </div>
+          <div class="video-caption"><strong>How to Read Lumetri Scopes</strong> &mdash; PremiumBeat / Shutterstock. Clear breakdown of waveforms, vectorscopes, RGB parade, and histogram. Pairs with the scopes section in Part 1.</div>
+        </div>
+
+      </div>
+
+      <!-- Supplemental Links -->
+      <div class="video-links reveal">
+        <h3>More Resources</h3>
+
+        <a href="https://www.cinecom.net/courses/premiere-pro-lumetri-color-correct-like-a-pro/" target="_blank" rel="noopener" class="video-link-item">
+          <span class="arrow-icon">&rarr;</span>
+          <span>Cinecom — Premiere Pro Lumetri: Color Correct & Grade Like a Pro (Full Course)</span>
+        </a>
+
+        <a href="https://photography.tutsplus.com/articles/color-grading-in-premiere-pro--cms-106839" target="_blank" rel="noopener" class="video-link-item">
+          <span class="arrow-icon">&rarr;</span>
+          <span>Envato Tuts+ — The Ultimate Guide to Color Grading in Premiere Pro</span>
+        </a>
+
+        <a href="https://blog.frame.io/2024/08/25/complete-2024-premiere-pro-color-correction-guide/" target="_blank" rel="noopener" class="video-link-item">
+          <span class="arrow-icon">&rarr;</span>
+          <span>Frame.io — The Complete 2024 Premiere Pro Color Correction Guide</span>
+        </a>
+
+        <a href="https://www.premiumbeat.com/blog/read-lumetri-scopes-premiere-pro/" target="_blank" rel="noopener" class="video-link-item">
+          <span class="arrow-icon">&rarr;</span>
+          <span>PremiumBeat — How to Read Lumetri Scopes in Premiere Pro</span>
+        </a>
+
+        <a href="https://www.studiobinder.com/blog/how-to-use-color-in-film-50-examples-of-movie-color-palettes/" target="_blank" rel="noopener" class="video-link-item">
+          <span class="arrow-icon">&rarr;</span>
+          <span>StudioBinder — How to Use Color in Film: 50+ Examples of Movie Color Palettes</span>
+        </a>
+
+      </div>
+
+    </div>
+  </section>
+
+  <hr class="section-divider">
+
+  <!-- ==================== RESOURCES ==================== -->
+  <section class="section resources-section" id="resources">
+    <div class="content-wrap">
+
+      <div class="section-header reveal">
+        <span class="section-label section-label--amber">Reference</span>
+        <h2>Resources &amp; Links</h2>
+      </div>
+
+      <div class="resources-groups">
+
+        <div class="resource-group reveal">
+          <h4>Adobe Official Documentation</h4>
+          <ul class="resource-list">
+            <li><a href="https://helpx.adobe.com/premiere/desktop/correct-color/color-correction-fundamentals/basic-color-correction-options.html" target="_blank" rel="noopener">&rarr; Basic Color Correction Options</a></li>
+            <li><a href="https://helpx.adobe.com/premiere-pro/using/video/color-workflows-video.html" target="_blank" rel="noopener">&rarr; Color Grading Workflows</a></li>
+            <li><a href="https://helpx.adobe.com/premiere-pro/using/lumetri-scopes.html" target="_blank" rel="noopener">&rarr; Lumetri Scopes Reference</a></li>
+            <li><a href="https://helpx.adobe.com/premiere-pro/using/color-manager.html" target="_blank" rel="noopener">&rarr; Color Settings in Lumetri</a></li>
+          </ul>
+        </div>
+
+        <div class="resource-group reveal">
+          <h4>Written Tutorials &amp; Guides</h4>
+          <ul class="resource-list">
+            <li><a href="https://pixflow.net/blog/premiere-pro-color-grading-tutorial/" target="_blank" rel="noopener">&rarr; Pixflow — Step-by-Step Color Grading Tutorial</a></li>
+            <li><a href="https://josephnilo.com/blog/color-grading-in-premiere-pro-the-ultimate-guide-to-the-lumetri-color-panel/" target="_blank" rel="noopener">&rarr; Joseph Nilo — Ultimate Guide to the Lumetri Color Panel</a></li>
+            <li><a href="https://premierebro.com/premiere-in-post/the-complete-lumetri-color-workflow-in-premiere-pro" target="_blank" rel="noopener">&rarr; Premiere Bro — Complete Lumetri Color Workflow</a></li>
+            <li><a href="https://artlist.io/blog/video-color-correction-how-to-do-it-right/" target="_blank" rel="noopener">&rarr; Artlist — Video Color Correction: How to Do It Right</a></li>
+            <li><a href="https://aaapresets.com/blogs/premiere-pro-color-grading-guide-pro-cinematic-workflow/demystifying-premiere-pro-scopes-your-comprehensive-guide-to-waveform-vectorscope-and-parade-in-2025" target="_blank" rel="noopener">&rarr; aaapresets — Demystifying Premiere Pro Scopes (2025)</a></li>
+          </ul>
+        </div>
+
+        <div class="resource-group reveal">
+          <h4>Color Theory &amp; Film Analysis</h4>
+          <ul class="resource-list">
+            <li><a href="https://www.studiobinder.com/blog/what-is-color-theory-definition/" target="_blank" rel="noopener">&rarr; StudioBinder — What is Color Theory</a></li>
+            <li><a href="https://pixflow.net/blog/the-ultimate-guide-to-film-color-theory-and-palettes/" target="_blank" rel="noopener">&rarr; Pixflow — Film Color Theory &amp; Palettes</a></li>
+            <li><a href="https://www.studiobinder.com/blog/color-grading-vs-color-correction-process/" target="_blank" rel="noopener">&rarr; StudioBinder — Color Grading vs. Color Correction</a></li>
+            <li><a href="https://nofilmschool.com/color-grading" target="_blank" rel="noopener">&rarr; No Film School — Basics of Color Grading</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <!-- Book Callout -->
+      <div class="book-callout reveal">
+        <h4>Recommended Reading</h4>
+        <p><strong>Color Correction Handbook</strong> by Alexis Van Hurkman &mdash; the industry-standard reference for professional color correction technique. Covers theory, workflow, and practical applications across all NLEs. If you buy one book on color, this is it.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="footer">
+    <p>Color Correction &amp; Lumetri Color &mdash; Post-Production Class &copy; 2026</p>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
